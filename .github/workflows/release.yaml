@@ -1,0 +1,38 @@
+---
+name: Release
+
+# yamllint disable-line rule:truthy
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    timeout-minutes: 10
+    runs-on: ${{ fromJSON(vars.RUNNER_LABELS || '"ubuntu-latest"') }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # only what a deployment needs; envs/ is untracked (rendered files only), so create it empty
+      - name: Build artifact
+        id: pack
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          name="elitea_compose-${TAG}"
+          mkdir -p "dist/${name}" envs
+          cp -r cacerts envs tlscerts tmpl LICENSE Makefile start.sh "dist/${name}/"
+          tar -C dist -czf "dist/${name}.tar.gz" "${name}"
+          (cd dist && sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256")
+          echo "name=${name}" >> "$GITHUB_OUTPUT"
+
+      - name: Create release
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5  # v3.0.6
+        with:
+          generate_release_notes: true
+          files: |
+            dist/${{ steps.pack.outputs.name }}.tar.gz
+            dist/${{ steps.pack.outputs.name }}.tar.gz.sha256
