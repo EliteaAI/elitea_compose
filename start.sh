@@ -9,7 +9,7 @@ printf " |  __| | |      | |    | |  |  __|      / /\\ \\     | |  \n"
 printf " | |____| |____ _| |_   | |  | |____    / ____ \\   _| |_  \n"
 printf " |______|______|_____|  |_|  |______|  /_/    \\_\\ |_____| \n"
 printf "                                                               \n"
-printf "                                                  v2.0.8      \n"
+printf "                                                  v2.0.9      \n"
 printf " \n"
 printf " \n"
 printf " \n"
@@ -144,9 +144,9 @@ if [ "$QUICK" = "true" ]; then
   export HTTP_HOST_PORT=$DEFAULT_HTTP_PORT LB_HTTPS=false SELF_HTTPS=false PROXY_ENABLED=false CA_ENABLED=false
   export SSO_ENABLED=false SSO_MODE=form ALLOWED_DOMAINS="centry.user"
   export APP_HOST="${APP_HOST:-${DETECTED_IP:-localhost}}"
-  export PYLON_VER=1.2.31 TOOLS_ENABLED=false ELITEA_RELEASE=2.0.8 ELITEA_REMOTE_REPO=1
+  export PYLON_VER=1.2.32 TOOLS_ENABLED=false ELITEA_RELEASE=2.0.9 ELITEA_REMOTE_REPO=1
   export GITHUB_AUTH=false
-  export REDIS_VER=8.10.3-alpine PG_VECTOR_VERSION=0.8.7-pg18-trixie PGSQL_USER=eliteausr POSTGRES_USER=eliteausr PGSQL_DB=eliteadb POSTGRES_DB=eliteadb
+  export REDIS_VER=8.12.2-alpine PG_VECTOR_VERSION=0.8.7-pg18-trixie PGSQL_USER=eliteausr POSTGRES_USER=eliteausr PGSQL_DB=eliteadb POSTGRES_DB=eliteadb
   export PG_CLOUD=false EXTERNAL_PGSQL_SVC_ENABLED=false PG_CUSTOM_CONFIG_ENABLED=false
   export SHARED_REDIS=false AWS_REDIS=false REDIS_SSL=false EXTERNAL_REDIS_SVC_ENABLED=false EXTERNAL_SVC_ENABLED=false
   export AUTOCREATE_DB=true MESH_ENABLED=true TRACING_ENABLED=true INTERNAL_OTPL_ENABLED=false
@@ -348,9 +348,9 @@ fi
 
 printf "\nConfiguring ELITEA...\n"
 
-printf "Enter Pylon version [default: 1.2.31]: "
+printf "Enter Pylon version [default: 1.2.32]: "
 IFS= read -r pylon_ver
-PYLON_VER=${pylon_ver:-1.2.31}
+PYLON_VER=${pylon_ver:-1.2.32}
 export PYLON_VER
 
 printf "Enable Pylon tools image? yes/no [default: no]: "
@@ -364,9 +364,9 @@ else
 fi
 export TOOLS_ENABLED
 
-printf "Enter elita release [ (2.0.7, 2.0.8), default: 2.0.8]: "
+printf "Enter elita release [ (2.0.8, 2.0.9), default: 2.0.9]: "
 IFS= read -r al_release
-ELITEA_RELEASE=${al_release:-2.0.8}
+ELITEA_RELEASE=${al_release:-2.0.9}
 export ELITEA_RELEASE
 
 printf "Enter ELITEA repository [ (1 - standard, 2 - internal repo ), default: 1]: "
