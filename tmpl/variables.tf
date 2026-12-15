@@ -6,13 +6,13 @@ variable "PG_VECTOR_VER" {
 
 variable "REDIS_VER" {
   type        = string
-  default     = "8.10.3-alpine"
+  default     = "8.12.2-alpine"
   description = "Redis version"
 }
 
 variable "PYLON_VER" {
   type        = string
-  default     = "1.2.31"
+  default     = "1.2.32"
   description = "Pylon version"
 }
 
@@ -71,7 +71,7 @@ variable "APP_HOST" {
 
 variable "ELITEA_RELEASE" {
   type        = string
-  default     = "2.0.8"
+  default     = "2.0.9"
   description = "Alita release"
 }
 
